@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Todo App</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a8c0ff, #fbc2eb);
+      margin: 0;
+      padding: 25px;
+    }
+
+    .box {
+      max-width: 480px;
+      margin: auto;
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #5a3fd6;
+    }
+
+    form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #ff7e5f;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    h3 {
+      color: #333;
+    }
+
+    ul {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    li {
+      background: #e9f7ff;
+      border: 1px solid #b5e1ff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li:nth-child(even) {
+      background: #fff3e6;
+      border-color: #ffd7a8;
+    }
+
+    .delete {
+      background: #ff4d6d;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 5px;
+      text-decoration: none;
+    }
+
+    .delete:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+
+    <h2>Todo App</h2>
+
+    <form method="POST">
+      <input type="text" name="task" placeholder="Enter task" required>
+      <button type="submit">Add</button>
+    </form>
+
+    <h3>Your Tasks</h3>
+
+    {% if todos|length == 0 %}
+      <p>No tasks yet.</p>
+    {% else %}
+      <ul>
+        {% for todo in todos %}
+          <li>
+            {{ todo.task }}
+            <a class="delete" href="/delete/{{ todo.id }}">Delete</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+  </div>
+
+</body>
+</html>
